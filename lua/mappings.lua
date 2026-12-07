@@ -211,4 +211,7 @@ vim.keymap.set("n", "<leader>rc", function()
   if not start then return end
   local new = line:sub(1, start - 1):gsub("%s+$", "")
   vim.api.nvim_set_current_line(new)
-end, { desc = "Remove trailing comment" })
+end, { desc = "Remove comment in current line" })
+
+vim.keymap.set({ "n" }, "j", "gj")
+vim.keymap.set({ "n" }, "k", "gk")
