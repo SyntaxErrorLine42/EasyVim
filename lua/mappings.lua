@@ -202,3 +202,13 @@ local function copy_all_buffer_contents()
 end
 
 vim.keymap.set("n", "<leader>cp", copy_all_buffer_contents, { desc = "Copy all buffer names + contents" })
+
+vim.keymap.set("n", "<leader>rc", function()
+  local prefix = vim.trim(vim.bo.commentstring:match("^(.-)%%s") or "")
+  if prefix == "" then return end
+  local line = vim.api.nvim_get_current_line()
+  local start = line:find(prefix, 1, true) -- plain find, no pattern escaping needed
+  if not start then return end
+  local new = line:sub(1, start - 1):gsub("%s+$", "")
+  vim.api.nvim_set_current_line(new)
+end, { desc = "Remove trailing comment" })
